@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Tutorial for ADHD Learners</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="main-title">🎨 CSS Tutorial for ADHD Learners</h1>
+            <p class="subtitle">Learn CSS step-by-step with visual examples and interactive exercises</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#basics" class="nav-link">Basics</a></li>
+                <li><a href="#selectors" class="nav-link">Selectors</a></li>
+                <li><a href="#properties" class="nav-link">Properties</a></li>
+                <li><a href="#layout" class="nav-link">Layout</a></li>
+                <li><a href="#responsive" class="nav-link">Responsive</a></li>
+                <li><a href="#modern" class="nav-link">Modern CSS</a></li>
+                <li><a href="#practice" class="nav-link">Practice</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <!-- Section 1: CSS Basics -->
+            <section id="basics" class="section">
+                <div class="section-header">
+                    <h2>🚀 What is CSS?</h2>
+                    <div class="difficulty-badge easy">Easy</div>
+                </div>
+                
+                <div class="content-block">
+                    <h3>CSS = Cascading Style Sheets</h3>
+                    <p>Think of CSS as the <strong>makeup artist</strong> for your website! HTML gives you the structure (like a skeleton), and CSS makes it look beautiful.</p>
+                    
+                    <div class="visual-example">
+                        <div class="before-after">
+                            <div class="before">
+                                <h4>Without CSS (Plain HTML)</h4>
+                                <div class="plain-html">
+                                    <h1>My Website</h1>
+                                    <p>This is boring text</p>
+                                    <button>Click me</button>
+                                </div>
+                            </div>
+                            <div class="after">
+                                <h4>With CSS (Styled)</h4>
+                                <div class="styled-html">
+                                    <h1>My Website</h1>
+                                    <p>This is beautiful text</p>
+                                    <button>Click me</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>🎯 Key Points to Remember:</h4>
+                        <ul>
+                            <li>CSS makes websites look pretty</li>
+                            <li>It's separate from HTML</li>
+                            <li>You can change colors, fonts, sizes, and more</li>
+                            <li>One CSS file can style many HTML pages</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>How to Add CSS to Your HTML</h3>
+                    <p>There are 3 ways to add CSS. We'll focus on the best one first:</p>
+                    
+                    <div class="code-example">
+                        <h4>Method 1: External CSS File (Recommended)</h4>
+                        <div class="code-block">
+                            <pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
+                        </div>
+                        <p class="code-explanation">✅ Best practice - keeps your HTML clean and CSS organized</p>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Method 2: Internal CSS (in HTML head)</h4>
+                        <div class="code-block">
+                            <pre><code>&lt;style&gt;
+    body { background-color: lightblue; }
+&lt;/style&gt;</code></pre>
+                        </div>
+                        <p class="code-explanation">⚠️ Use only for small projects or quick tests</p>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Method 3: Inline CSS (on HTML elements)</h4>
+                        <div class="code-block">
+                            <pre><code>&lt;h1 style="color: red;"&gt;Hello World&lt;/h1&gt;</code></pre>
+                        </div>
+                        <p class="code-explanation">❌ Avoid - makes HTML messy and hard to maintain</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: CSS Selectors -->
+            <section id="selectors" class="section">
+                <div class="section-header">
+                    <h2>🎯 CSS Selectors</h2>
+                    <div class="difficulty-badge medium">Medium</div>
+                </div>
+                
+                <div class="content-block">
+                    <h3>What are Selectors?</h3>
+                    <p>Selectors are like <strong>addresses</strong> that tell CSS which HTML elements to style. It's like saying "Hey CSS, make all the buttons blue!"</p>
+                    
+                    <div class="visual-example">
+                        <div class="selector-demo">
+                            <h4>HTML Structure:</h4>
+                            <div class="code-block">
+                                <pre><code>&lt;h1&gt;My Title&lt;/h1&gt;
+&lt;p class="intro"&gt;This is a paragraph&lt;/p&gt;
+&lt;button id="submit"&gt;Submit&lt;/button&gt;</code></pre>
+                            </div>
+                            
+                            <h4>CSS Selectors:</h4>
+                            <div class="code-block">
+                                <pre><code>h1 { color: blue; }           /* Element selector */
+.intro { font-size: 18px; }    /* Class selector */
+#submit { background: green; } /* ID selector */</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Types of Selectors</h3>
+                    
+                    <div class="selector-grid">
+                        <div class="selector-card">
+                            <h4>Element Selector</h4>
+                            <div class="code-block">
+                                <pre><code>h1 { color: red; }</code></pre>
+                            </div>
+                            <p>Selects all &lt;h1&gt; elements</p>
+                        </div>
+                        
+                        <div class="selector-card">
+                            <h4>Class Selector</h4>
+                            <div class="code-block">
+                                <pre><code>.highlight { background: yellow; }</code></pre>
+                            </div>
+                            <p>Selects elements with class="highlight"</p>
+                        </div>
+                        
+                        <div class="selector-card">
+                            <h4>ID Selector</h4>
+                            <div class="code-block">
+                                <pre><code>#header { font-size: 24px; }</code></pre>
+                            </div>
+                            <p>Selects element with id="header"</p>
+                        </div>
+                        
+                        <div class="selector-card">
+                            <h4>Universal Selector</h4>
+                            <div class="code-block">
+                                <pre><code>* { margin: 0; }</code></pre>
+                            </div>
+                            <p>Selects ALL elements</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interactive-exercise">
+                    <h3>🎮 Try It Yourself!</h3>
+                    <p>Click the buttons below to see different selectors in action:</p>
+                    <div class="exercise-controls">
+                        <button onclick="applySelector('element')" class="exercise-btn">Element Selector</button>
+                        <button onclick="applySelector('class')" class="exercise-btn">Class Selector</button>
+                        <button onclick="applySelector('id')" class="exercise-btn">ID Selector</button>
+                        <button onclick="resetStyles()" class="exercise-btn reset">Reset</button>
+                    </div>
+                    <div class="exercise-demo">
+                        <h1 id="demo-title">Demo Title</h1>
+                        <p class="demo-text">This is demo text</p>
+                        <button id="demo-button">Demo Button</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: CSS Properties -->
+            <section id="properties" class="section">
+                <div class="section-header">
+                    <h2>🎨 CSS Properties</h2>
+                    <div class="difficulty-badge medium">Medium</div>
+                </div>
+                
+                <div class="content-block">
+                    <h3>Common CSS Properties</h3>
+                    <p>Properties are the <strong>tools</strong> you use to style elements. Here are the most important ones:</p>
+                    
+                    <div class="properties-grid">
+                        <div class="property-card">
+                            <h4>🎨 Colors</h4>
+                            <div class="code-example">
+                                <div class="code-block">
+                                    <pre><code>color: red;
+background-color: blue;
+border-color: green;</code></pre>
+                                </div>
+                            </div>
+                            <div class="color-demo">
+                                <div class="color-box" style="color: red;">Red Text</div>
+                                <div class="color-box" style="background-color: blue; color: white;">Blue Background</div>
+                                <div class="color-box" style="border: 3px solid green;">Green Border</div>
+                            </div>
+                        </div>
+                        
+                        <div class="property-card">
+                            <h4>📏 Sizes</h4>
+                            <div class="code-example">
+                                <div class="code-block">
+                                    <pre><code>width: 200px;
+height: 100px;
+font-size: 18px;</code></pre>
+                                </div>
+                            </div>
+                            <div class="size-demo">
+                                <div class="size-box" style="width: 200px; height: 50px; background: lightblue;">200px wide</div>
+                                <div class="size-box" style="width: 100px; height: 50px; background: lightgreen;">100px wide</div>
+                            </div>
+                        </div>
+                        
+                        <div class="property-card">
+                            <h4>📝 Fonts</h4>
+                            <div class="code-example">
+                                <div class="code-block">
+                                    <pre><code>font-family: Arial;
+font-size: 20px;
+font-weight: bold;</code></pre>
+                                </div>
+                            </div>
+                            <div class="font-demo">
+                                <div style="font-family: Arial;">Arial Font</div>
+                                <div style="font-size: 20px;">Big Text</div>
+                                <div style="font-weight: bold;">Bold Text</div>
+                            </div>
+                        </div>
+                        
+                        <div class="property-card">
+                            <h4>📦 Spacing</h4>
+                            <div class="code-example">
+                                <div class="code-block">
+                                    <pre><code>margin: 10px;
+padding: 15px;
+border: 2px solid black;</code></pre>
+                                </div>
+                            </div>
+                            <div class="spacing-demo">
+                                <div class="spacing-box" style="margin: 10px; padding: 15px; border: 2px solid black; background: lightyellow;">
+                                    Margin + Padding + Border
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Color Values</h3>
+                    <p>There are several ways to specify colors in CSS:</p>
+                    
+                    <div class="color-methods">
+                        <div class="method-card">
+                            <h4>Color Names</h4>
+                            <div class="code-block">
+                                <pre><code>color: red;
+color: blue;
+color: green;</code></pre>
+                            </div>
+                            <div class="color-swatches">
+                                <div class="swatch" style="background: red;"></div>
+                                <div class="swatch" style="background: blue;"></div>
+                                <div class="swatch" style="background: green;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-card">
+                            <h4>Hex Codes</h4>
+                            <div class="code-block">
+                                <pre><code>color: #FF0000; /* Red */
+color: #00FF00; /* Green */
+color: #0000FF; /* Blue */</code></pre>
+                            </div>
+                            <div class="color-swatches">
+                                <div class="swatch" style="background: #FF0000;"></div>
+                                <div class="swatch" style="background: #00FF00;"></div>
+                                <div class="swatch" style="background: #0000FF;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="method-card">
+                            <h4>RGB Values</h4>
+                            <div class="code-block">
+                                <pre><code>color: rgb(255, 0, 0);
+color: rgb(0, 255, 0);
+color: rgb(0, 0, 255);</code></pre>
+                            </div>
+                            <div class="color-swatches">
+                                <div class="swatch" style="background: rgb(255, 0, 0);"></div>
+                                <div class="swatch" style="background: rgb(0, 255, 0);"></div>
+                                <div class="swatch" style="background: rgb(0, 0, 255);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: CSS Layout -->
+            <section id="layout" class="section">
+                <div class="section-header">
+                    <h2>📐 CSS Layout</h2>
+                    <div class="difficulty-badge hard">Hard</div>
+                </div>
+                
+                <div class="content-block">
+                    <h3>Box Model</h3>
+                    <p>Every HTML element is like a <strong>box</strong> with different layers:</p>
+                    
+                    <div class="box-model-demo">
+                        <div class="box-model-visual">
+                            <div class="margin-box">
+                                <div class="border-box">
+                                    <div class="padding-box">
+                                        <div class="content-box">
+                                            Content
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-model-labels">
+                            <div class="label margin-label">Margin (outside)</div>
+                            <div class="label border-label">Border</div>
+                            <div class="label padding-label">Padding (inside)</div>
+                            <div class="label content-label">Content</div>
+                        </div>
+                    </div>
+                    
+                    <div class="code-example">
+                        <div class="code-block">
+                            <pre><code>.box {
+    width: 200px;           /* Content width */
+    height: 100px;          /* Content height */
+    padding: 20px;          /* Space inside */
+    border: 5px solid red;  /* Border around */
+    margin: 10px;           /* Space outside */
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Display Properties</h3>
+                    <p>Controls how elements are displayed on the page:</p>
+                    
+                    <div class="display-examples">
+                        <div class="display-demo">
+                            <h4>Block Elements (display: block)</h4>
+                            <div class="code-block">
+                                <pre><code>display: block;</code></pre>
+                            </div>
+                            <div class="block-demo">
+                                <div class="block-item">Block 1</div>
+                                <div class="block-item">Block 2</div>
+                                <div class="block-item">Block 3</div>
+                            </div>
+                            <p class="demo-note">✅ Takes full width, stacks vertically</p>
+                        </div>
+                        
+                        <div class="display-demo">
+                            <h4>Inline Elements (display: inline)</h4>
+                            <div class="code-block">
+                                <pre><code>display: inline;</code></pre>
+                            </div>
+                            <div class="inline-demo">
+                                <span class="inline-item">Inline 1</span>
+                                <span class="inline-item">Inline 2</span>
+                                <span class="inline-item">Inline 3</span>
+                            </div>
+                            <p class="demo-note">✅ Flows horizontally, ignores width/height</p>
+                        </div>
+                        
+                        <div class="display-demo">
+                            <h4>Flexbox (display: flex)</h4>
+                            <div class="code-block">
+                                <pre><code>display: flex;</code></pre>
+                            </div>
+                            <div class="flex-demo">
+                                <div class="flex-item">Flex 1</div>
+                                <div class="flex-item">Flex 2</div>
+                                <div class="flex-item">Flex 3</div>
+                            </div>
+                            <p class="demo-note">✅ Powerful layout tool - we'll learn more!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Flexbox Layout</h3>
+                    <p>Flexbox is like having a <strong>smart container</strong> that arranges its children automatically:</p>
+                    
+                    <div class="flexbox-demo">
+                        <h4>Basic Flexbox</h4>
+                        <div class="code-block">
+                            <pre><code>.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}</code></pre>
+                        </div>
+                        <div class="flex-container">
+                            <div class="flex-item">Item 1</div>
+                            <div class="flex-item">Item 2</div>
+                            <div class="flex-item">Item 3</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flexbox-properties">
+                        <h4>Key Flexbox Properties</h4>
+                        <div class="property-list">
+                            <div class="property-item">
+                                <strong>justify-content:</strong> Controls horizontal alignment
+                                <div class="values">
+                                    <span class="value">flex-start</span>
+                                    <span class="value">center</span>
+                                    <span class="value">space-between</span>
+                                    <span class="value">space-around</span>
+                                </div>
+                            </div>
+                            <div class="property-item">
+                                <strong>align-items:</strong> Controls vertical alignment
+                                <div class="values">
+                                    <span class="value">flex-start</span>
+                                    <span class="value">center</span>
+                                    <span class="value">stretch</span>
+                                </div>
+                            </div>
+                            <div class="property-item">
+                                <strong>flex-direction:</strong> Controls direction
+                                <div class="values">
+                                    <span class="value">row</span>
+                                    <span class="value">column</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Responsive Design -->
+            <section id="responsive" class="section">
+                <div class="section-header">
+                    <h2>📱 Responsive Design</h2>
+                    <div class="difficulty-badge hard">Hard</div>
+                </div>
+                
+                <div class="content-block">
+                    <h3>What is Responsive Design?</h3>
+                    <p>Making your website look good on <strong>all devices</strong> - phones, tablets, and computers!</p>
+                    
+                    <div class="responsive-demo">
+                        <div class="device-mockup">
+                            <div class="device desktop">
+                                <div class="device-screen">
+                                    <div class="responsive-content desktop-content">
+                                        <h4>Desktop View</h4>
+                                        <div class="content-grid">
+                                            <div class="grid-item">Sidebar</div>
+                                            <div class="grid-item main">Main Content</div>
+                                            <div class="grid-item">Sidebar</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="device mobile">
+                                <div class="device-screen">
+                                    <div class="responsive-content mobile-content">
+                                        <h4>Mobile View</h4>
+                                        <div class="content-stack">
+                                            <div class="stack-item">Header</div>
+                                            <div class="stack-item">Main Content</div>
+                                            <div class="stack-item">Footer</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Media Queries</h3>
+                    <p>Media queries are like <strong>if statements</strong> for CSS - they apply styles only when certain conditions are met:</p>
+                    
+                    <div class="code-example">
+                        <div class="code-block">
+                            <pre><code>/* Default styles for mobile */
+.container {
+    width: 100%;
+    padding: 10px;
+}
+
+/* Styles for tablets and up */
+@media (min-width: 768px) {
+    .container {
+        width: 80%;
+        padding: 20px;
+    }
+}
+
+/* Styles for desktop and up */
+@media (min-width: 1024px) {
+    .container {
+        width: 1200px;
+        padding: 40px;
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="breakpoint-guide">
+                        <h4>Common Breakpoints</h4>
+                        <div class="breakpoint-list">
+                            <div class="breakpoint-item">
+                                <strong>Mobile:</strong> 320px - 767px
+                                <div class="breakpoint-demo mobile-demo">📱</div>
+                            </div>
+                            <div class="breakpoint-item">
+                                <strong>Tablet:</strong> 768px - 1023px
+                                <div class="breakpoint-demo tablet-demo">📱</div>
+                            </div>
+                            <div class="breakpoint-item">
+                                <strong>Desktop:</strong> 1024px+
+                                <div class="breakpoint-demo desktop-demo">💻</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Viewport Meta Tag</h3>
+                    <p>Essential for responsive design - tells the browser how to handle mobile devices:</p>
+                    
+                    <div class="code-example">
+                        <div class="code-block">
+                            <pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+                        </div>
+                        <p class="code-explanation">✅ Always include this in your HTML head for responsive websites!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Modern CSS -->
+            <section id="modern" class="section">
+                <div class="section-header">
+                    <h2>🧪 Modern CSS (2023–2025)</h2>
+                    <div class="difficulty-badge medium">Medium</div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Legend: What @, & and :keyword mean</h3>
+                    <p>These symbols appear throughout modern CSS. Here's what they do:</p>
+                    <ul>
+                        <li><strong>@-rules</strong>: Statements that control how CSS is processed or applied. Examples: <code>@layer</code> (cascade order), <code>@media</code> (responsive rules), <code>@container</code> (container queries), <code>@scope</code> (limit selector reach), <code>@property</code> (register typed custom properties).</li>
+                        <li><strong>&</strong> (nesting): Inside a nested block, <code>&</code> stands for the <em>current selector</em>. For example, inside <code>.card { ... }</code>, writing <code>& .title</code> becomes <code>.card .title</code>, and <code>&:hover</code> becomes <code>.card:hover</code>.</li>
+                        <li><strong>:keyword</strong> (pseudo-class): Matches an element in a particular state, e.g. <code>:hover</code>, <code>:focus</code>, <code>:invalid</code>, <code>:has()</code>. Example: <code>.field:has(input:invalid)</code> styles <code>.field</code> when it contains an invalid input.</li>
+                        <li><strong>::keyword</strong> (pseudo-element): Targets a part of an element, e.g. <code>::before</code>, <code>::after</code>, <code>::marker</code>. Example: <code>li::marker</code> styles the bullet/number of a list item.</li>
+                        <li><strong>Range syntax</strong>: New, readable media queries like <code>@media (width >= 768px)</code> replace older <code>min-width</code>/<code>max-width</code> chains.</li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>Layers, Nesting, and Scope</h3>
+                    <p>Modern CSS adds powerful authoring features that make large stylesheets easier to manage.</p>
+                    <div class="code-example">
+                        <h4>@layer: control cascade order</h4>
+                        <div class="code-block">
+                            <pre><code>@layer reset, base, components, utilities;
+
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; }
+}
+
+@layer base {
+  :root { --brand: oklch(65% 0.2 260); }
+  body { font: 16px/1.6 system-ui, sans-serif; }
+}
+
+@layer components {
+  .button { padding: 0.5rem 1rem; background: var(--brand); color: white; }
+}
+
+@layer utilities {
+  .mt-4 { margin-top: 1rem; }
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>Nesting: write hierarchical rules cleanly</h4>
+                        <div class="code-block">
+                            <pre><code>.card {
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  & h3 { font-size: 1.25rem; }
+  & .actions { display: flex; gap: 0.5rem; }
+  & .actions {
+    & button { padding: 0.5rem 0.75rem; }
+    & button:hover { background: #f3f4f6; }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="code-example">
+                        <h4>@scope: limit selector reach</h4>
+                        <div class="code-block">
+                            <pre><code>@scope (.profile) {
+  h2 { color: var(--brand); } /* only inside .profile */
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Container Queries and Style Queries</h3>
+                    <p>Design components that respond to the size of their container, not the viewport.</p>
+                    <div class="code-example">
+                        <h4>@container size queries</h4>
+                        <div class="code-block">
+                            <pre><code>.card-grid { display: grid; grid-template-columns: repeat( auto-fit, minmax(16rem, 1fr) ); }
+.card { container-type: inline-size; }
+
+@container (min-width: 30rem) {
+  .card { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="code-example">
+                        <h4>Style queries</h4>
+                        <div class="code-block">
+                            <pre><code>@container style(--variant: "promo") {
+  .card { border-color: color-mix(in oklab, var(--brand), black 20%); }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Relational Selectors and Range Queries</h3>
+                    <p>New selectors and media query ranges improve readability and power.</p>
+                    <div class="code-example">
+                        <h4>:has() parent selector</h4>
+                        <div class="code-block">
+                            <pre><code>.field:has(input:invalid) { outline: 2px solid #ef4444; }
+.nav:has(.active) { box-shadow: 0 2px 0 #6366f1 inset; }</code></pre>
+                        </div>
+                    </div>
+                    <div class="code-example">
+                        <h4>Range media queries</h4>
+                        <div class="code-block">
+                            <pre><code>@media (width >= 768px) and (width < 1024px) {
+  .sidebar { display: none; }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>New Colors, Units, and Logical Properties</h3>
+                    <p>Modern CSS adds perceptually uniform color spaces, new units, and flow-relative properties.</p>
+                    <div class="code-example">
+                        <h4>OKLCH/OKLAB and color-mix()</h4>
+                        <div class="code-block">
+                            <pre><code>:root { --brand: oklch(65% 0.2 260); }
+.btn { background: var(--brand); }
+.btn:hover { background: color-mix(in oklab, var(--brand), white 20%); }</code></pre>
+                        </div>
+                    </div>
+                    <div class="code-example">
+                        <h4>New units: dvh, svh, lvh, dvi, cap, ic</h4>
+                        <div class="code-block">
+                            <pre><code>header { min-block-size: 20dvh; }
+.title { margin-block-start: 1cap; }
+.input { inline-size: 40ic; }</code></pre>
+                        </div>
+                    </div>
+                    <div class="code-example">
+                        <h4>Logical properties</h4>
+                        <div class="code-block">
+                            <pre><code>.panel { padding-inline: 1rem; margin-block: 1rem; border-inline-start: 4px solid var(--brand); }</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Grid Subgrid and Accent Controls</h3>
+                    <p>Build consistent nested layouts and style form controls.</p>
+                    <div class="code-example">
+                        <h4>subgrid</h4>
+                        <div class="code-block">
+                            <pre><code>.layout { display: grid; grid-template-columns: 12rem 1fr; }
+.article { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }</code></pre>
+                        </div>
+                    </div>
+                    <div class="code-example">
+                        <h4>accent-color and ::marker</h4>
+                        <div class="code-block">
+                            <pre><code>input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); }
+ul { list-style: square; }
+li::marker { color: var(--brand); }</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Custom Properties Registration and Trigonometry</h3>
+                    <p>Make typed variables and do math directly in CSS.</p>
+                    <div class="code-example">
+                        <h4>@property</h4>
+                        <div class="code-block">
+                            <pre><code>@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.spinner { rotate: var(--angle); transition: --angle 300ms; }</code></pre>
+                        </div>
+                    </div>
+                    <div class="code-example">
+                        <h4>Trigonometric functions</h4>
+                        <div class="code-block">
+                            <pre><code>.dial { --t: 45deg; translate: calc(cos(var(--t)) * 20px) calc(sin(var(--t)) * 20px); }</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Practice Exercises -->
+            <section id="practice" class="section">
+                <div class="section-header">
+                    <h2>🎯 Practice Exercises</h2>
+                    <div class="difficulty-badge medium">Medium</div>
+                </div>
+                
+                <div class="content-block">
+                    <h3>Exercise 1: Style a Button</h3>
+                    <p>Create a beautiful button using CSS properties you've learned:</p>
+                    
+                    <div class="exercise-area">
+                        <div class="exercise-instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Make the button 200px wide and 50px tall</li>
+                                <li>Give it a blue background color</li>
+                                <li>Make the text white and bold</li>
+                                <li>Add 10px padding</li>
+                                <li>Add a 2px solid border in a darker blue</li>
+                                <li>Add rounded corners</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="code-editor">
+                            <h4>Your CSS Code:</h4>
+                            <textarea id="buttonCode" placeholder="Write your CSS here...">.my-button {
+    /* Your code goes here */
+}</textarea>
+                            <button onclick="checkButtonCode()" class="check-btn">Check My Code</button>
+                        </div>
+                        
+                        <div class="result-area">
+                            <h4>Result:</h4>
+                            <div id="buttonResult">
+                                <button class="my-button">Click Me!</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Exercise 2: Create a Card Layout</h3>
+                    <p>Build a card component with image, title, and description:</p>
+                    
+                    <div class="exercise-area">
+                        <div class="exercise-instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Create a card container with max-width 300px</li>
+                                <li>Add a border and rounded corners</li>
+                                <li>Add some padding and margin</li>
+                                <li>Style the title to be large and bold</li>
+                                <li>Make the description text smaller and gray</li>
+                                <li>Add a subtle shadow</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="code-editor">
+                            <h4>Your CSS Code:</h4>
+                            <textarea id="cardCode" placeholder="Write your CSS here...">.card {
+    /* Your code goes here */
+}
+
+.card-title {
+    /* Your code goes here */
+}
+
+.card-description {
+    /* Your code goes here */
+}</textarea>
+                            <button onclick="checkCardCode()" class="check-btn">Check My Code</button>
+                        </div>
+                        
+                        <div class="result-area">
+                            <h4>Result:</h4>
+                            <div id="cardResult">
+                                <div class="card">
+                                    <div class="card-image">🖼️</div>
+                                    <h3 class="card-title">Card Title</h3>
+                                    <p class="card-description">This is a description of the card content.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Exercise 3: Responsive Navigation</h3>
+                    <p>Create a navigation that adapts to different screen sizes:</p>
+                    
+                    <div class="exercise-area">
+                        <div class="exercise-instructions">
+                            <h4>Instructions:</h4>
+                            <ol>
+                                <li>Create a horizontal navigation for desktop</li>
+                                <li>Use flexbox to space items evenly</li>
+                                <li>Add hover effects to links</li>
+                                <li>Make it stack vertically on mobile</li>
+                                <li>Use media queries for the mobile version</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="code-editor">
+                            <h4>Your CSS Code:</h4>
+                            <textarea id="navCode" placeholder="Write your CSS here...">.nav {
+    /* Your code goes here */
+}
+
+.nav a {
+    /* Your code goes here */
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .nav {
+        /* Your code goes here */
+    }
+}</textarea>
+                            <button onclick="checkNavCode()" class="check-btn">Check My Code</button>
+                        </div>
+                        
+                        <div class="result-area">
+                            <h4>Result:</h4>
+                            <div id="navResult">
+                                <nav class="nav">
+                                    <a href="#">Home</a>
+                                    <a href="#">About</a>
+                                    <a href="#">Services</a>
+                                    <a href="#">Contact</a>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="section summary-section">
+                <div class="section-header">
+                    <h2>🎉 Congratulations!</h2>
+                    <div class="difficulty-badge completed">Completed</div>
+                </div>
+                
+                <div class="content-block">
+                    <h3>What You've Learned</h3>
+                    <div class="achievement-grid">
+                        <div class="achievement-card">
+                            <div class="achievement-icon">🎨</div>
+                            <h4>CSS Basics</h4>
+                            <p>Understanding what CSS is and how to use it</p>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-icon">🎯</div>
+                            <h4>Selectors</h4>
+                            <p>Targeting specific HTML elements</p>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-icon">🎨</div>
+                            <h4>Properties</h4>
+                            <p>Styling colors, fonts, sizes, and spacing</p>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-icon">📐</div>
+                            <h4>Layout</h4>
+                            <p>Box model, display, and flexbox</p>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-icon">📱</div>
+                            <h4>Responsive</h4>
+                            <p>Making websites work on all devices</p>
+                        </div>
+                        <div class="achievement-card">
+                            <div class="achievement-icon">🎯</div>
+                            <h4>Practice</h4>
+                            <p>Hands-on exercises and real projects</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Next Steps</h3>
+                    <div class="next-steps">
+                        <div class="step-card">
+                            <h4>1. Build Real Projects</h4>
+                            <p>Start with simple websites and gradually add complexity</p>
+                        </div>
+                        <div class="step-card">
+                            <h4>2. Learn CSS Grid</h4>
+                            <p>Advanced layout system for complex designs</p>
+                        </div>
+                        <div class="step-card">
+                            <h4>3. Explore CSS Animations</h4>
+                            <p>Add movement and interactivity to your designs</p>
+                        </div>
+                        <div class="step-card">
+                            <h4>4. Study CSS Frameworks</h4>
+                            <p>Learn Bootstrap, Tailwind, or other popular frameworks</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Quick Reference</h3>
+                    <div class="reference-grid">
+                        <div class="reference-card">
+                            <h4>Common Properties</h4>
+                            <ul>
+                                <li><code>color</code> - text color</li>
+                                <li><code>background-color</code> - background</li>
+                                <li><code>font-size</code> - text size</li>
+                                <li><code>margin</code> - outside spacing</li>
+                                <li><code>padding</code> - inside spacing</li>
+                                <li><code>border</code> - border around element</li>
+                            </ul>
+                        </div>
+                        <div class="reference-card">
+                            <h4>Flexbox Properties</h4>
+                            <ul>
+                                <li><code>display: flex</code> - enable flexbox</li>
+                                <li><code>justify-content</code> - horizontal alignment</li>
+                                <li><code>align-items</code> - vertical alignment</li>
+                                <li><code>flex-direction</code> - row or column</li>
+                            </ul>
+                        </div>
+                        <div class="reference-card">
+                            <h4>Media Query</h4>
+                            <ul>
+                                <li><code>@media (min-width: 768px)</code></li>
+                                <li><code>@media (max-width: 1024px)</code></li>
+                                <li>Always include viewport meta tag</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CSS Tutorial for ADHD Learners. Keep learning and building amazing websites! 🚀</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
